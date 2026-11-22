@@ -34,6 +34,7 @@ $hero = $c['hero'];
       <?php endif; ?>
       <li><a href="<?= $e($site['github_url']) ?>" rel="me" data-cta="github" data-loc="hero">GitHub</a></li>
       <li><a href="<?= $e($asset('cv/john-andres-trujillo-cv.pdf')) ?>" type="application/pdf" data-cta="cv" data-loc="hero"><?= $e($hero['cta_cv']) ?></a></li>
+      <li><a href="#games" data-cta="games" data-loc="hero"><?= $e($hero['cta_games']) ?></a></li>
     </ul>
     <ul class="hero__stats" aria-label="<?= $e($hero['proof']['label']) ?>">
       <?php foreach ($hero['proof']['items'] as $i => $item): ?>
@@ -54,6 +55,7 @@ $hero = $c['hero'];
   </div>
   <?= $view->partial('pinout', $vars) ?>
 </section>
+<?= $view->partial('games', $vars) ?>
 <?= $view->partial('approach', $vars) ?>
 <?= $view->partial('work', $vars) ?>
 <?php if (!empty($c['recommendations']['items'])): ?>

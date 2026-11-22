@@ -1,8 +1,8 @@
 {
   "lang": "es",
   "locale": "es_EC",
-  "updated": "2026-11-11",
-  "updated_label": "11 nov 2026",
+  "updated": "2026-11-22",
+  "updated_label": "22 nov 2026",
   "meta": {
     "title": "John Andrés Trujillo, ingeniero móvil sénior: iOS, Android e IA",
     "description": "Ingeniero móvil sénior en Quito, Ecuador, con trabajo remoto. iOS y Android nativo desde 2015, además de Flutter, React Native, backend y agentes de IA.",
@@ -13,6 +13,7 @@
     "nav_label": "Secciones",
     "nav": [
       {"id": "work", "label": "Trabajo"},
+      {"id": "games", "label": "Juegos"},
       {"id": "experience", "label": "Experiencia"},
       {"id": "skills", "label": "Habilidades"},
       {"id": "code", "label": "Código abierto"},
@@ -61,6 +62,7 @@
     },
     "cta_contact": "Escríbeme",
     "cta_work": "Ver el trabajo",
+    "cta_games": "Juegos",
     "cta_cv": "CV (PDF, en inglés)",
     "links_label": "Perfiles y CV",
     "facts": {
@@ -74,6 +76,17 @@
         ["Formación", "Maestría en Ciberseguridad; Ingeniería en Electrónica, Automatización y Control"]
       ]
     }
+  },
+  "games": {
+    "title": "Juegos que puedes jugar",
+    "intro": "Un proyecto personal: un arcade con un reto nuevo cada día, igual para todos. Código abierto, JavaScript puro, hecho con agentes de código bajo mi dirección.",
+    "play": "Jugar",
+    "source": "Código",
+    "all": "Todos los juegos en games.johnandrestrujillo.com",
+    "items": [
+      {"id": "neon-bricks", "title": "Neon Bricks", "badge": "Nuevo", "text": "Rompe ladrillos con un muro nuevo cada día. Escrito desde cero para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-bricks?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-bricks", "img": "img/games/neon-bricks.webp", "alt": "Neon Bricks: un muro de ladrillos de neón y una bola brillante"},
+      {"id": "neon-raiders", "title": "Neon Raiders", "badge": "Supera a mi bot: 915", "text": "Arcade de naves con reto diario. Un fork de un juego MIT, rehecho para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-raiders?d=2026-11-18&vs=915&by=bot&utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-raiders", "img": "img/games/neon-raiders.webp", "alt": "Neon Raiders: filas de invasores de neón sobre la nave del jugador"}
+    ]
   },
   "pinout": {
     "title": "Capacidades",

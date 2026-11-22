@@ -1081,6 +1081,85 @@ svg {
   margin: 1.5rem 0 0;
 }
 
+/* ---------- Games you can play ---------- */
+
+.games__list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 44rem) {
+  .games__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.game__shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #05060f;
+}
+
+.game__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius);
+  background: #05060f;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.game__body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.game__title {
+  margin: 0 0 0.35rem;
+  font-size: var(--step-1);
+}
+
+.game__text {
+  margin: 0;
+  color: var(--graphite);
+}
+
+.game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.games__all {
+  margin: 1.25rem 0 0;
+}
+
 /* ---------- Work ---------- */
 
 .case__kicker {
