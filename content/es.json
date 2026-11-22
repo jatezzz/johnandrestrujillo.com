@@ -84,7 +84,8 @@
     "source": "Código",
     "all": "Todos los juegos en games.johnandrestrujillo.com",
     "items": [
-      {"id": "neon-bricks", "title": "Neon Bricks", "badge": "Nuevo", "text": "Rompe ladrillos con un muro nuevo cada día. Escrito desde cero para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-bricks?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-bricks", "img": "img/games/neon-bricks.webp", "alt": "Neon Bricks: un muro de ladrillos de neón y una bola brillante"},
+      {"id": "neon-stack", "title": "Neon Stack", "badge": "Nuevo", "text": "Un toque para soltar el bloque: apila la torre del día. Escrito desde cero para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-stack?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-stack", "img": "img/games/neon-stack.webp", "alt": "Neon Stack: una torre de bloques de neón"},
+      {"id": "neon-bricks", "title": "Neon Bricks", "badge": "Muro del día", "text": "Rompe ladrillos con un muro nuevo cada día. Escrito desde cero para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-bricks?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-bricks", "img": "img/games/neon-bricks.webp", "alt": "Neon Bricks: un muro de ladrillos de neón y una bola brillante"},
       {"id": "neon-raiders", "title": "Neon Raiders", "badge": "Supera a mi bot: 915", "text": "Arcade de naves con reto diario. Un fork de un juego MIT, rehecho para el teléfono.", "url": "https://games.johnandrestrujillo.com/play/neon-raiders?d=2026-11-18&vs=915&by=bot&utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-raiders", "img": "img/games/neon-raiders.webp", "alt": "Neon Raiders: filas de invasores de neón sobre la nave del jugador"}
     ]
   },

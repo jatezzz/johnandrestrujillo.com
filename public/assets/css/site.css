@@ -1097,6 +1097,12 @@ svg {
   }
 }
 
+@media (min-width: 64rem) {
+  .games__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .game {
   display: flex;
   flex-direction: column;

@@ -84,7 +84,8 @@
     "source": "Source",
     "all": "All games at games.johnandrestrujillo.com",
     "items": [
-      {"id": "neon-bricks", "title": "Neon Bricks", "badge": "New", "text": "Brick breaker with a new wall every day. Written from scratch for phones.", "url": "https://games.johnandrestrujillo.com/play/neon-bricks?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-bricks", "img": "img/games/neon-bricks.webp", "alt": "Neon Bricks: a wall of neon bricks and a glowing ball"},
+      {"id": "neon-stack", "title": "Neon Stack", "badge": "New", "text": "One tap to drop the block: stack the tower of the day. Written from scratch for phones.", "url": "https://games.johnandrestrujillo.com/play/neon-stack?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-stack", "img": "img/games/neon-stack.webp", "alt": "Neon Stack: a tower of neon blocks"},
+      {"id": "neon-bricks", "title": "Neon Bricks", "badge": "Wall of the day", "text": "Brick breaker with a new wall every day. Written from scratch for phones.", "url": "https://games.johnandrestrujillo.com/play/neon-bricks?utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-bricks", "img": "img/games/neon-bricks.webp", "alt": "Neon Bricks: a wall of neon bricks and a glowing ball"},
       {"id": "neon-raiders", "title": "Neon Raiders", "badge": "Beat my bot: 915", "text": "Arcade shooter with a daily challenge. A fork of an MIT game, rebuilt for phones.", "url": "https://games.johnandrestrujillo.com/play/neon-raiders?d=2026-11-18&vs=915&by=bot&utm_source=portfolio&utm_medium=home", "source": "https://github.com/jatezzz/neon-raiders", "img": "img/games/neon-raiders.webp", "alt": "Neon Raiders: rows of neon invaders above the player's ship"}
     ]
   },
