@@ -569,6 +569,17 @@ test('metrics: allow-list, privacy and limits', function (): void {
     expect($event['properties']['$process_person_profile'] === false && $event['properties']['$geoip_disable'] === true, 'no profiles, no GeoIP');
     expect(!str_contains(json_encode($event), '198.51.100.9'), 'the IP address must never be sent');
     expect(($event['properties']['$raw_user_agent'] ?? '') === 'Mozilla/5.0 (Macintosh)', 'user-agent is sent for device/browser/OS');
+    expect(($event['properties']['$os'] ?? '') === 'Mac OS X' && ($event['properties']['$device_type'] ?? '') === 'Desktop', 'device and OS are read from the user-agent');
+    $phone = Portfolio\Metrics::device('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 [FBAN/EMA;FBAV/400.0]');
+    expect($phone === ['$browser' => 'Facebook in-app', '$os' => 'Android', '$device_type' => 'Mobile'], 'a phone in the Facebook app is recognised');
+    expect(Portfolio\Metrics::device('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1')['$device_type'] === 'Tablet', 'an iPad is a tablet');
+    $geoApp = app(['metrics_mode' => 'log', 'var_dir' => $dir . '-geo']);
+    $geoApp->handle('POST', '/e', [], $server, json_encode(['event' => '$pageview', 'props' => ['$pathname' => '/', 'tz' => 'America/Guayaquil', 'blang' => 'es-EC']]));
+    $geo = array_values(array_slice($geoApp->metrics()->pending(), -1))[0]['properties'] ?? [];
+    expect(($geo['tz'] ?? '') === 'America/Guayaquil' && ($geo['blang'] ?? '') === 'es-EC', 'time zone and browser language are kept');
+    $geoApp->handle('POST', '/e', [], $server, json_encode(['event' => '$pageview', 'props' => ['$pathname' => '/', 'tz' => '<script>', 'blang' => 'x@y.z']]));
+    $bad = array_values(array_slice($geoApp->metrics()->pending(), -1))[0]['properties'] ?? [];
+    expect(!isset($bad['tz']) && !isset($bad['blang']), 'a time zone or language that is not one is dropped');
     expect(str_starts_with($event['distinct_id'], 'anon-'), 'anonymous visitor id');
     expect(!isset($event['properties']['internal']), 'visitors are not marked internal');
     $owner = app(['metrics_mode' => 'log', 'var_dir' => $dir]);

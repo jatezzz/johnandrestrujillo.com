@@ -24,7 +24,7 @@ final class Metrics
 {
     /** Events the browser may send, each with the only properties it may carry. */
     private const BROWSER_EVENTS = [
-        '$pageview' => ['$pathname', '$referring_domain', 'lang', 'theme', 'viewport', 'status', 'nav', 'utm_source', 'utm_medium', 'utm_campaign'],
+        '$pageview' => ['$pathname', '$referring_domain', 'lang', 'theme', 'viewport', 'status', 'nav', 'utm_source', 'utm_medium', 'utm_campaign', 'tz', 'blang'],
         '$web_vitals' => ['$pathname', '$web_vitals_LCP_value', '$web_vitals_CLS_value', '$web_vitals_FCP_value', '$web_vitals_INP_value'],
         '$exception' => ['$pathname', '$exception_type', '$exception_message', '$exception_source', '$exception_lineno'],
         'pin_selected' => ['$pathname', 'pin'],
@@ -91,6 +91,14 @@ final class Metrics
                 $props[$key] = $value;
             }
         }
+        // Where from, without the IP: the browser's time zone and language (es-EC, America/Guayaquil) name a
+        // country or region, never a person. Anything that doesn't look like one is dropped.
+        if (isset($props['tz']) && !preg_match('~^[A-Za-z]+(/[A-Za-z0-9_+-]+){0,2}$~', (string) $props['tz'])) {
+            unset($props['tz']);
+        }
+        if (isset($props['blang']) && !preg_match('/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/', (string) $props['blang'])) {
+            unset($props['blang']);
+        }
         if (($data['props']['internal'] ?? null) === 1) {
             $props['internal'] = true; // the owner's own browser (?internal=1), filtered out of the numbers
         }
@@ -120,8 +128,49 @@ final class Metrics
                 // The user-agent lets PostHog derive device/browser/OS at ingestion.
                 // It carries no IP and no person profile, so it keeps the no-PII stance.
                 '$raw_user_agent' => $agent !== '' ? mb_substr($agent, 0, 400) : null,
-            ],
+            ] + self::device($agent),
         ];
+    }
+
+    /**
+     * Browser, OS and device type read from the user-agent here, because PostHog leaves them empty for
+     * events sent by a server relay (it only parses the user-agent of its own JS library).
+     *
+     * @return array<string, string>
+     */
+    public static function device(string $agent): array
+    {
+        if ($agent === '') {
+            return [];
+        }
+        $browser = match (true) {
+            (bool) preg_match('/FBAN|FBAV|FB_IAB/', $agent) => 'Facebook in-app',
+            (bool) preg_match('/Instagram/', $agent) => 'Instagram in-app',
+            (bool) preg_match('/LinkedInApp/', $agent) => 'LinkedIn in-app',
+            (bool) preg_match('/Edg\//', $agent) => 'Microsoft Edge',
+            (bool) preg_match('/OPR\/|Opera/', $agent) => 'Opera',
+            (bool) preg_match('/SamsungBrowser/', $agent) => 'Samsung Internet',
+            (bool) preg_match('/Firefox\/|FxiOS/', $agent) => 'Firefox',
+            (bool) preg_match('/CriOS|Chrome\//', $agent) => 'Chrome',
+            (bool) preg_match('/Safari\//', $agent) => 'Safari',
+            default => 'Other',
+        };
+        $os = match (true) {
+            (bool) preg_match('/iPhone|iPad|iPod/', $agent) => 'iOS',
+            (bool) preg_match('/Android/', $agent) => 'Android',
+            (bool) preg_match('/Windows/', $agent) => 'Windows',
+            (bool) preg_match('/Mac OS X|Macintosh/', $agent) => 'Mac OS X',
+            (bool) preg_match('/CrOS/', $agent) => 'Chrome OS',
+            (bool) preg_match('/Linux/', $agent) => 'Linux',
+            default => 'Other',
+        };
+        $type = match (true) {
+            (bool) preg_match('/iPad|Tablet|Android(?!.*Mobile)/', $agent) => 'Tablet',
+            (bool) preg_match('/Mobi|iPhone|iPod|Android/', $agent) => 'Mobile',
+            default => 'Desktop',
+        };
+
+        return ['$browser' => $browser, '$os' => $os, '$device_type' => $type];
     }
 
     /** Sends whatever was queued. Never throws: metrics must not break a page. */

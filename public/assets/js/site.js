@@ -70,6 +70,9 @@
       viewport,
       $referring_domain: referrer,
       status: document.body.dataset.status || '200',
+      // where from, without an IP: time zone and browser language name a country or region, not a person
+      tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) { return ''; } })(),
+      blang: navigator.language || '',
       ...campaign,
     });
     // Keep the address bar clean, so a copied link doesn't carry the tags (or ?internal) on to someone else.
